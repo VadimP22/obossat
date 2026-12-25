@@ -17,17 +17,10 @@
 	"entrypoints": {
 		"main": [
 			"com.vadimp22.obossat.Obossat"
-		],
-		"client": [
-			"com.vadimp22.obossat.client.ObossatClient"
 		]
 	},
 	"mixins": [
-		"obossat.mixins.json",
-		{
-			"config": "obossat.client.mixins.json",
-			"environment": "client"
-		}
+		"obossat.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

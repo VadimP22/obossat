@@ -2,14 +2,11 @@ package com.vadimp22.obossat;
 
 import com.vadimp22.obossat.commands.Commands;
 import com.vadimp22.obossat.effect.UrineStreamManager;
-import com.vadimp22.obossat.particle.ObossatParticles;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-
-import net.minecraft.resources.Identifier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,13 +26,8 @@ public class Obossat implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
-		ObossatParticles.register();
 		ServerTickEvents.END_SERVER_TICK.register(UrineStreamManager::onEndServerTick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> UrineStreamManager.clear());
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> Commands.register(dispatcher));
-	}
-
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }
